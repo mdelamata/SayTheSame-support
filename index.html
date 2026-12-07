@@ -1,131 +1,761 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SayTheSame — Think Alike. Play Together.</title>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <meta property="og:title" content="SayTheSame — Think Alike. Play Together." />
-  <meta property="og:description" content="The word game where you and a friend try to think of the same word. Private, simple, no strangers." />
-  <meta property="og:image" content="https://saythesame-9b84b.web.app/preview.png" />
-  <meta property="og:url" content="https://saythesame-9b84b.web.app" />
-  <meta property="og:type" content="website" />
-  <style>
-    :root {
-      --bg: #0a0a0a;
-      --surface: #161616;
-      --surface2: #1e1e1e;
-      --teal: #00bcd4;
-      --teal-soft: rgba(0,188,212,0.15);
-      --orange: #ff6b35;
-      --text: #ffffff;
-      --muted: rgba(255,255,255,0.5);
-      --border: rgba(255,255,255,0.08);
-      --radius: 24px;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Nunito', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-    nav { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; }
-    .logo { font-size: 1.4rem; font-weight: 900; color: var(--teal); text-decoration: none; letter-spacing: -0.02em; }
-    .nav-links { display: flex; gap: 8px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 0.9rem; padding: 8px 16px; border-radius: 50px; transition: all 0.2s; }
-    .nav-links a:hover { color: var(--text); background: var(--surface2); }
-    .hero { text-align: center; padding: 80px 0 60px; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); background: var(--teal-soft); padding: 8px 18px; border-radius: 50px; margin-bottom: 32px; }
-    h1 { font-size: clamp(3.2rem, 9vw, 6.5rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.0; margin-bottom: 24px; }
-    h1 .highlight { color: var(--teal); }
-    .hero-sub { font-size: 1.2rem; color: var(--muted); max-width: 480px; margin: 0 auto 40px; line-height: 1.7; font-weight: 600; }
-    .hero-cta { display: inline-flex; align-items: center; gap: 10px; padding: 18px 36px; background: var(--teal); color: #000; border-radius: 50px; font-weight: 900; font-size: 1.05rem; text-decoration: none; letter-spacing: -0.01em; box-shadow: 0 8px 32px rgba(0,188,212,0.3); transition: transform 0.2s, box-shadow 0.2s; }
-    .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,188,212,0.45); }
-    .section { padding: 72px 0; border-top: 1px solid var(--border); }
-    .section-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 40px; }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .step { background: var(--surface); padding: 32px 28px; border-radius: var(--radius); border: 1px solid var(--border); position: relative; overflow: hidden; }
-    .step::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--teal); opacity: 0.4; }
-    .step-num { font-size: 3.5rem; font-weight: 900; color: rgba(0,188,212,0.12); line-height: 1; margin-bottom: 20px; letter-spacing: -0.04em; }
-    .step h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; }
-    .step p { color: var(--muted); font-size: 0.92rem; line-height: 1.65; font-weight: 600; }
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 72px 0; border-top: 1px solid var(--border); }
-    .feature { background: var(--surface); padding: 32px 28px; border-radius: var(--radius); border: 1px solid var(--border); transition: border-color 0.2s, transform 0.2s; }
-    .feature:hover { border-color: rgba(0,188,212,0.4); transform: translateY(-4px); }
-    .feature .icon { font-size: 2rem; margin-bottom: 20px; display: block; }
-    .feature h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; }
-    .feature p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; font-weight: 600; }
-    footer { border-top: 1px solid var(--border); padding: 40px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    footer p { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
-    .footer-links { display: flex; gap: 24px; }
-    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 700; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--teal); }
-    @media (max-width: 700px) {
-      .steps, .features { grid-template-columns: 1fr; }
-      footer { flex-direction: column; text-align: center; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SayTheSame – The word game where two minds become one</title>
+<meta name="description" content="You and a friend, round after round, until you both say the same word. Invite with a link, play at your own pace, get notified when it's your turn.">
+<meta name="theme-color" content="#00C2D1">
+<meta property="og:title" content="SayTheSame – Think alike. Play together.">
+<meta property="og:description" content="You and a friend. Two words. One goal: say the same word.">
+<meta property="og:image" content="img/icon.png">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Colours taken from the app: cyan header, orange rounds, and the icon's teal / coral / purple overlap */
+:root{
+  --cyan:#00C2D1; --cyan-deep:#00A3B0; --orange:#FF8C1A; --orange-2:#FFA24D;
+  --teal:#5EC4C4; --coral:#FF6E66; --purple:#8B5CB8;
+  --ink:#0F1418; --ink-2:#1A2127; --ink-line:#27313A;
+  --paper:#F2F2F7; --card:#fff; --fill:#EEF0F4; --secondary:#8A8F98; --red:#FF3B3B;
+  --font:ui-rounded,"SF Pro Rounded","Nunito",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --bg:var(--cyan); --fg:#fff;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-weight:700;background:var(--bg);color:var(--fg);transition:background .6s ease,color .6s ease;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body[data-tone="paper"]{--bg:var(--paper);--fg:var(--ink)}
+body[data-tone="ink"]{--bg:var(--ink);--fg:#F1F4F6}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:900;opacity:.85}
+h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:1}
+h1{font-size:clamp(46px,6.6vw,86px)}
+h2{font-size:clamp(36px,5.2vw,62px)}
+p.lead{font-size:clamp(17px,2vw,21px);line-height:1.5;font-weight:700;opacity:.86;max-width:34em}
+.hl{color:var(--fg);background:linear-gradient(transparent 62%,rgba(255,255,255,.28) 62%)}
+
+/* progress */
+#bar{position:fixed;inset:0 auto auto 0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--purple),var(--coral));z-index:50}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:14px 0;transition:background .4s}
+nav.solid{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:19px;letter-spacing:-.02em}
+.brand img{width:36px;height:36px;border-radius:9px;background:#fff}
+.navr{display:flex;gap:6px;align-items:center}
+.navlink{font-size:15px;text-decoration:none;padding:10px 12px;border-radius:999px;opacity:.85}
+.navlink:hover{opacity:1}
+.navcta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.22);text-decoration:none;font-size:15px;font-weight:900;transition:background .2s}
+.navcta:hover{background:rgba(255,255,255,.34)}
+body[data-tone="paper"] .navcta{background:var(--ink);color:#fff}
+body[data-tone="ink"] .navcta{background:var(--cyan);color:#fff}
+
+/* badge */
+.badge{display:inline-block;transition:transform .2s}
+.badge:hover{transform:translateY(-2px) scale(1.03)}
+.badge img{height:56px;width:auto}
+
+/* phone with bezel (same build as the Solfa page) */
+.phone{--w:300px;width:var(--w);aspect-ratio:1320/2868;position:relative;container-type:inline-size;flex:none;
+  filter:drop-shadow(0 40px 50px rgba(0,40,46,.35)) drop-shadow(0 8px 14px rgba(0,40,46,.25))}
+.phone .body{position:absolute;inset:-3.4cqw;border-radius:17.5cqw;
+  background:linear-gradient(145deg,#4a4a50 0%,#1b1b1d 18%,#0e0e10 50%,#232326 85%,#55555c 100%);padding:2.6cqw}
+.phone .body::before{content:"";position:absolute;inset:.7cqw;border-radius:16.8cqw;border:.5cqw solid #000;pointer-events:none}
+.phone .btn{position:absolute;background:#2b2b2f;width:1cqw;border-radius:1cqw}
+.phone .b1{left:-1cqw;top:22%;height:4.5%}.phone .b2{left:-1cqw;top:30%;height:8%}.phone .b3{left:-1cqw;top:40%;height:8%}
+.phone .b4{right:-1cqw;top:33%;height:12%}
+.phone .screen{position:absolute;inset:0;border-radius:13cqw;overflow:hidden;background:#000;z-index:1}
+.phone .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .55s ease,transform .8s ease}
+.phone .screen img.on{opacity:1;transform:none}
+.phone .island{position:absolute;z-index:3;top:2.4cqw;left:50%;width:28cqw;height:8.2cqw;margin-left:-14cqw;border-radius:8cqw;background:#000}
+.phone .gloss{position:absolute;inset:0;border-radius:13cqw;z-index:4;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 30%)}
+
+/* decorative speech bubbles (the icon's two overlapping bubbles) */
+.blobs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.blobs i{position:absolute;width:var(--s);aspect-ratio:1;border-radius:50% 50% 50% 50%/46% 46% 54% 54%;opacity:.16;animation:drift 14s ease-in-out infinite}
+.blobs i::after{content:"";position:absolute;bottom:-6%;width:22%;height:22%;background:inherit;border-radius:0 0 40% 0}
+.blobs .t{background:#fff}.blobs .t::after{left:10%;transform:skewX(20deg)}
+.blobs .c{background:#fff;opacity:.09}.blobs .c::after{right:10%;transform:skewX(-20deg)}
+@keyframes drift{50%{transform:translate(14px,-18px) rotate(4deg)}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding:120px 0 80px;overflow:hidden;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;position:relative;z-index:2}
+.hero .app{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.hero .app img{width:84px;height:84px;border-radius:19px;background:#fff;box-shadow:0 10px 24px rgba(0,40,46,.3),0 0 0 1.5px rgba(255,255,255,.5)}
+.hero .app b{font-weight:900;font-size:22px;letter-spacing:-.02em;display:block}
+.hero .app span{opacity:.85;font-size:15px}
+.hero h1{margin-bottom:24px}
+.hero .row{display:flex;flex-wrap:wrap;gap:18px 24px;align-items:center;margin-top:34px}
+.hero .note{font-size:14px;opacity:.85}
+.hero .stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:560px}
+.hero .phone.front{--w:min(300px,62vw);transform:rotate(5deg) translate(48px,var(--py,0px));z-index:2}
+.hero .phone.back{--w:min(260px,54vw);position:absolute;left:50%;top:50%;margin:calc(var(--w) * -1.086) 0 0 calc(var(--w) * -.5 - 110px);transform:rotate(-8deg) translateY(var(--pyb,0px));opacity:.96;z-index:1}
+
+/* the two players' words, converging */
+.say{position:absolute;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:22px;color:#fff;font-weight:900;font-size:19px;letter-spacing:.02em;
+  box-shadow:0 14px 30px rgba(0,40,46,.28);transition:background .4s,transform .4s;animation:bob 5s ease-in-out infinite}
+.say img{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.8)}
+.say small{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.8;font-weight:800}
+.say .w{display:inline-block;min-width:4ch;transition:opacity .25s,transform .25s}
+.say .w.swap{opacity:0;transform:translateY(8px)}
+.say.me{left:-4%;top:18%;background:var(--teal)}
+.say.me::after,.say.you::after{content:"";position:absolute;bottom:-8px;width:18px;height:18px;background:inherit;border-radius:0 0 6px 0}
+.say.me::after{left:22px;transform:skewX(25deg)}
+.say.you{right:-4%;bottom:22%;background:var(--coral);animation-delay:-2.5s}
+.say.you::after{right:22px;transform:skewX(-25deg)}
+.say.match{background:var(--purple);transform:scale(1.06)}
+.matchpop{position:absolute;z-index:6;left:50%;top:50%;translate:-50% -50%;padding:12px 22px;border-radius:999px;background:#fff;color:var(--purple);font-weight:900;font-size:20px;letter-spacing:.04em;
+  box-shadow:0 18px 40px rgba(60,20,90,.35);opacity:0;transform:scale(.5);transition:opacity .3s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+.matchpop.on{opacity:1;transform:none}
+@keyframes bob{50%{translate:0 -10px}}
+.scrollhint{position:absolute;bottom:22px;left:50%;translate:-50% 0;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.75;z-index:2}
+.scrollhint::after{content:"";display:block;width:1.5px;height:30px;margin:8px auto 0;background:#fff;transform-origin:top;animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* story */
+.story{position:relative}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:60px}
+.story .sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;order:2}
+.story .sticky .phone{--w:min(320px,calc((100svh - 140px)*.4601))}
+.steps{order:1}
+.step{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:.25;transition:opacity .5s,transform .5s;transform:translateX(-14px)}
+.step.active{opacity:1;transform:none}
+.step .num{font-size:84px;font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--cyan)}
+.step .eyebrow{color:var(--secondary)}
+.step .mini{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{font-size:14px;padding:8px 14px;border-radius:999px;background:var(--card);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+
+/* push notification, iOS style */
+.notif{display:flex;gap:12px;align-items:center;width:min(330px,100%);padding:12px 14px;border-radius:22px;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  color:var(--ink);box-shadow:0 18px 40px rgba(15,20,24,.16),0 0 0 1px rgba(0,0,0,.04);text-align:left}
+.notif .av{position:relative;flex:none}
+.notif .av img{width:40px;height:40px;border-radius:50%}
+.notif .av b{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:6px;background:#fff url(img/icon.png) center/contain;box-shadow:0 0 0 2px #fff}
+.notif .tx{min-width:0;flex:1}
+.notif .top{display:flex;justify-content:space-between;font-size:12px;color:var(--secondary);font-weight:800;letter-spacing:.02em}
+.notif strong{display:block;font-size:15px;font-weight:900;margin-top:1px}
+.notif span.m{display:block;font-size:14px;color:#3b4148;font-weight:700}
+.story .sticky .notif{position:absolute;top:calc(50% - var(--ph,300px)/2 - 18px);left:50%;translate:-50% 0;z-index:5;transition:opacity .35s,transform .45s cubic-bezier(.2,1.3,.4,1)}
+.story .sticky .notif.out{opacity:0;transform:translateY(-24px) scale(.96)}
+.step .notif{display:none}
+
+/* demo */
+.demo{padding:140px 0;position:relative;overflow:hidden}
+.demo .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:60px;align-items:center}
+.demo h2{margin:14px 0 18px}
+.demo .rules{list-style:none;padding:0;margin-top:28px;display:grid;gap:14px;font-size:16px;line-height:1.4;opacity:.9}
+.demo .rules li{display:flex;gap:12px;align-items:flex-start}
+.demo .rules li b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink-2);border:1.5px solid var(--ink-line);font-size:13px}
+.demo .disclaimer{margin-top:22px;font-size:13px;opacity:.55}
+
+.game{position:relative;max-width:440px;width:100%;margin-inline:auto;background:#fff;color:var(--ink);border-radius:36px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06)}
+.game canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.g-head{background:var(--cyan);color:#fff;padding:18px 22px 22px;border-radius:0 0 30px 30px;transition:background .4s}
+.g-title{text-align:center;font-size:15px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;min-height:20px}
+.g-players{display:flex;justify-content:space-around;margin-top:14px}
+.pl{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;width:120px}
+.pl .ring{width:72px;height:72px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--teal),var(--orange));transition:transform .35s}
+.pl .ring img{width:100%;height:100%;border-radius:50%;border:2px solid #fff}
+.pl.turn .ring{transform:scale(1.08);box-shadow:0 0 0 5px rgba(255,255,255,.35)}
+.pl .nm{font-size:14px;font-weight:900}
+.pl .st{position:absolute;z-index:2;top:-10px;left:50%;translate:-50% 0;white-space:nowrap;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#fff;color:var(--cyan-deep);
+  box-shadow:0 4px 10px rgba(0,0,0,.12);opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
+.pl .st.on{opacity:1;transform:none}
+.dots i{display:inline-block;width:4px;height:4px;margin-left:2px;border-radius:50%;background:currentColor;animation:dot 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.2;transform:translateY(-2px)}}
+
+.g-body{padding:20px 20px 22px}
+.g-cur{background:var(--paper);border-radius:22px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.g-cur small{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--secondary)}
+.g-cur .ln{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:6px;font-size:22px;font-weight:900;text-transform:uppercase}
+.g-cur .ln .a{text-align:right;color:var(--cyan)}
+.g-cur .ln .b{text-align:left;color:var(--orange)}
+.g-cur .ln .n,.g-row .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff;background:var(--orange)}
+.g-cur .ln span{min-height:28px;overflow-wrap:anywhere}
+.g-cur.big .ln .a,.g-cur.big .ln .b{color:var(--purple)}
+.g-prompt{margin:14px 4px 10px;font-size:15px;line-height:1.35;text-align:center;color:#4a5058;min-height:2.7em}
+.g-prompt b{color:var(--ink)}
+.g-form{display:flex;gap:8px}
+.g-form input{flex:1;min-width:0;height:50px;border-radius:16px;border:2px solid var(--fill);background:var(--fill);padding:0 16px;font:inherit;font-weight:900;font-size:17px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink);outline:none;transition:border-color .2s}
+.g-form input:focus{border-color:var(--cyan);background:#fff}
+.g-form input::placeholder{color:#a3a8b0;text-transform:none;letter-spacing:0;font-weight:700}
+.g-form button{height:50px;padding:0 18px;border-radius:16px;background:var(--cyan);color:#fff;font-weight:900;letter-spacing:.04em;text-transform:uppercase;font-size:14px;transition:transform .15s,opacity .2s}
+.g-form button:active{transform:scale(.96)}
+.g-form button:disabled{opacity:.45;cursor:default}
+.g-ideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:34px}
+.g-ideas button{font-size:13px;font-weight:900;padding:7px 12px;border-radius:999px;background:#E3F7F9;color:var(--cyan-deep);letter-spacing:.03em;transition:transform .15s,background .2s}
+.g-ideas button:hover{background:#CFF1F5;transform:translateY(-1px)}
+.g-ideas button:disabled{opacity:.4;transform:none}
+.g-hist{margin-top:16px;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.g-row{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:13px 16px;color:#fff;font-weight:900;font-size:16px;text-transform:uppercase;background:var(--orange-2);animation:rowin .5s cubic-bezier(.2,1.2,.4,1)}
+.g-row:first-child{background:var(--orange)}
+.g-row .a{text-align:right}.g-row .n{background:rgba(255,255,255,.3)}
+.g-row span{overflow-wrap:anywhere}
+@keyframes rowin{from{opacity:0;transform:translateY(-14px) scale(.98)}}
+.g-again{display:none;margin:16px auto 0;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:#fff;color:var(--cyan-deep);font-weight:900;font-size:14px;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.game.won .g-again{display:flex}
+.game.won .g-form,.game.won .g-ideas{display:none}
+.game.won .g-head{background:var(--purple)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* features */
+.features{padding:140px 0}
+.features header{max-width:760px;margin-bottom:56px}
+.features header h2{margin:14px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.tile{background:var(--card);color:var(--ink);border-radius:28px;padding:28px;grid-column:span 4;display:flex;flex-direction:column;gap:10px;min-height:240px;
+  opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease,box-shadow .3s}
+.tile.in{opacity:1;transform:none}
+.tile:hover{box-shadow:0 18px 40px rgba(15,20,24,.1);transform:translateY(-4px)}
+.tile.wide{grid-column:span 8}
+.tile.dark{background:var(--ink);color:#F1F4F6}
+.tile.cyan{background:var(--cyan);color:#fff}
+.tile.coral{background:var(--coral);color:#fff}
+.tile .eyebrow{color:var(--secondary)} .tile.dark .eyebrow,.tile.cyan .eyebrow,.tile.coral .eyebrow{color:inherit}
+.tile h3{font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.tile p{font-size:16px;line-height:1.45;opacity:.78}
+.tile .big{font-size:68px;font-weight:900;letter-spacing:-.05em;line-height:1;margin-top:auto}
+
+/* async timeline */
+.tl{list-style:none;padding:0;margin-top:auto;display:grid;gap:8px}
+.tl li{display:grid;grid-template-columns:52px 34px 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-radius:18px;background:var(--fill);font-size:15px;
+  opacity:0;transform:translateX(-10px);transition:opacity .5s,transform .5s}
+.tile.in .tl li{opacity:1;transform:none}
+.tile.in .tl li:nth-child(2){transition-delay:.5s}.tile.in .tl li:nth-child(3){transition-delay:1s}
+.tl time{font-size:13px;color:var(--secondary)}
+.tl img{width:34px;height:34px;border-radius:50%}
+.tl em{font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#fff;color:var(--cyan-deep)}
+.tl li.m{background:#EFE6F7}.tl li.m em{color:var(--purple)}
+
+/* many matches */
+.matches{display:grid;gap:8px;margin-top:auto}
+.matches div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:var(--ink-2);font-size:14px}
+.matches img{width:30px;height:30px;border-radius:50%}
+.matches span{flex:1}
+.matches em{font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:#2C3640;transition:background .4s,color .4s}
+.matches em.yt{background:var(--cyan);color:#fff}
+
+/* link pill */
+.linkpill{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:999px;background:rgba(255,255,255,.2);font-size:14px}
+.linkpill span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.linkpill b{padding:8px 12px;border-radius:999px;background:#fff;color:var(--coral);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.share{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.share i{font-style:normal;font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
+
+/* cta */
+.cta{position:relative;padding:150px 0 110px;text-align:center;overflow:hidden;background:var(--cyan);color:#fff}
+.cta .wrap{position:relative;z-index:2}
+.cta img.icon{width:128px;height:128px;border-radius:29px;margin:0 auto 32px;background:#fff;box-shadow:0 18px 40px rgba(0,40,46,.35),0 0 0 2px rgba(255,255,255,.5)}
+.cta h2{margin-bottom:18px}
+.cta .badge{margin-top:34px}
+.cta .badge img{height:64px}
+footer{background:var(--cyan);color:rgba(255,255,255,.85);padding:0 0 40px;text-align:center;font-size:14px}
+footer a{margin:0 10px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .navlink{display:none}
+  .hero{padding-top:100px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center}
+  .hero .app,.hero .row{justify-content:center}
+  .hero p.lead{margin-inline:auto}
+  .hero .stage{margin-top:10px;min-height:520px}
+  .hero .phone.front{--w:min(250px,58vw);transform:rotate(5deg) translate(34px,var(--py,0px))}
+  .hero .phone.back{--w:min(220px,50vw);margin-left:calc(var(--w) * -.5 - 70px)}
+  .say{font-size:16px}
+  .say.me{left:0;top:6%}.say.you{right:0;bottom:8%}
+  .story .wrap{grid-template-columns:minmax(0,1fr)}
+  .story .sticky{display:none}
+  .step{min-height:auto;padding:70px 0;opacity:1;transform:none;align-items:center;text-align:center}
+  .step p.lead{margin-inline:auto}
+  .step .notif{display:flex;margin-top:6px}
+  .step .mini.phone{display:block;--w:min(260px,64vw);margin:14px 0 4px}
+  .step .num{font-size:56px}
+  .chips{justify-content:center}
+  .demo .wrap{grid-template-columns:minmax(0,1fr)}
+  .demo{padding:90px 0}
+  .tile,.tile.wide{grid-column:span 12}
+  .features{padding:90px 0}
+  .tl li{grid-template-columns:44px 30px 1fr;}
+  .tl em{grid-column:2 / -1;justify-self:start}
+}
+@media (max-width:420px){
+  .g-body{padding:16px 14px 18px}
+  .g-cur .ln{font-size:18px}
+  .g-form button{padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv,.tile,.tl li{opacity:1;transform:none}
+}
+</style>
 </head>
-<body>
-  <div class="container">
-    <nav>
-      <a href="index.html" class="logo">SayTheSame</a>
-      <div class="nav-links">
-        <a href="support.html">Support</a>
-        <a href="privacy-policy.html">Privacy</a>
-      </div>
-    </nav>
+<body data-tone="cyan">
+<div id="bar"></div>
 
-    <section class="hero">
-      <div class="hero-badge">🎯 Now on the App Store</div>
-      <h1>Think Alike.<br><span class="highlight">Play Together.</span></h1>
-      <p class="hero-sub">You and a friend each write a word. Can you both think of the same one? No strangers, no chat — just words.</p>
-      <a href="https://apps.apple.com/app/id6760703530" class="hero-cta">Download on App Store →</a>
-    </section>
-
-    <section class="section">
-      <div class="section-label">How it works</div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">01</div>
-          <h3>Start a game</h3>
-          <p>Create a match and share the invite link with a friend via WhatsApp, iMessage, or a QR code.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">02</div>
-          <h3>Submit your word</h3>
-          <p>Each round, you and your friend secretly submit a word. No peeking until you've both answered.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">03</div>
-          <h3>Match = you win!</h3>
-          <p>If your words match, you win! If not, see both words and use them as hints for the next round.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" class="features">
-      <div class="feature">
-        <span class="icon">🔒</span>
-        <h3>Private by design</h3>
-        <p>No friend lists, no public lobbies, no strangers. You only play with people you explicitly invite.</p>
-      </div>
-      <div class="feature">
-        <span class="icon">🍎</span>
-        <h3>Sign in with Apple</h3>
-        <p>One tap to get started. Hide your email if you want — we only need a unique ID to sync your games.</p>
-      </div>
-      <div class="feature">
-        <span class="icon">🗑️</span>
-        <h3>Delete everything, anytime</h3>
-        <p>Your data belongs to you. Delete your account from the app and everything is gone instantly.</p>
-      </div>
-    </section>
-
-    <footer>
-      <p>&copy; 2026 SayTheSame. Built with 🤍</p>
-      <div class="footer-links">
-        <a href="support.html">Support</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-      </div>
-    </footer>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="img/icon.png" alt="">SayTheSame</a>
+  <div class="navr">
+    <a class="navlink" href="#play">Try it</a>
+    <a class="navlink" href="support.html">Support</a>
+    <a class="navcta" href="#get">Get the app</a>
   </div>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero" id="top" data-tone="cyan">
+  <div class="blobs" aria-hidden="true">
+    <i class="t" style="--s:240px;left:-60px;top:12%"></i>
+    <i class="c" style="--s:180px;right:6%;top:8%;animation-delay:-4s"></i>
+    <i class="t" style="--s:140px;right:-30px;bottom:10%;animation-delay:-8s"></i>
+    <i class="c" style="--s:110px;left:30%;bottom:-30px;animation-delay:-2s"></i>
+  </div>
+  <div class="wrap">
+    <div>
+      <div class="app rv"><img src="img/icon.png" alt="SayTheSame app icon"><div><b>SayTheSame</b><span>A word game for two</span></div></div>
+      <h1 class="rv">Think alike.<br>Play together.</h1>
+      <p class="lead rv">You and a friend each say a word. Round after round you look for the word that links them, until you both <span class="hl">say the same</span>.</p>
+      <div class="row rv">
+        <a class="badge" id="get" href="https://apps.apple.com/app/id6760703530" aria-label="Download on the App Store"><img src="img/appstore-badge.svg" alt="Download on the App Store"></a>
+        <span class="note">iPhone &amp; iPad · Free to play</span>
+      </div>
+    </div>
+    <div class="stage rv" aria-hidden="true">
+      <div class="phone back" id="heroBack">
+        <div class="body"></div>
+        <div class="screen"><img class="on" src="img/s04.jpg" alt=""></div>
+        <div class="island"></div><div class="gloss"></div>
+      </div>
+      <div class="phone front" id="heroPhone">
+        <span class="btn b1"></span><span class="btn b2"></span><span class="btn b3"></span><span class="btn b4"></span>
+        <div class="body"></div>
+        <div class="screen"><img class="on" src="img/s03.jpg" alt=""></div>
+        <div class="island"></div><div class="gloss"></div>
+      </div>
+      <div class="say me" id="sayMe"><img src="avatars/thumb1.png" alt=""><div><small>You</small><span class="w">Holidays</span></div></div>
+      <div class="say you" id="sayYou"><img src="avatars/thumb2.png" alt=""><div><small>Cora</small><span class="w">Heat</span></div></div>
+      <div class="matchpop" id="matchPop">MATCH!</div>
+    </div>
+  </div>
+  <div class="scrollhint">Scroll</div>
+</header>
+
+<!-- STORY -->
+<section class="story" id="story" data-tone="paper">
+  <div class="wrap">
+    <div class="steps">
+      <article class="step" data-i="0">
+        <div class="num">01</div>
+        <span class="eyebrow">Start a match</span>
+        <h2>Say your first word.<br>Any word.</h2>
+        <p class="lead">Open a match and type the first thing that comes to mind. Your friend does the same, without seeing yours.</p>
+        <div class="notif" data-av="avatars/thumb1.png"><div class="av"><img src="avatars/thumb1.png" alt=""><b></b></div><div class="tx"><div class="top">SAYTHESAME<span>now</span></div><strong>Word sent: HOLIDAYS</strong><span class="m">Now invite someone to play.</span></div></div>
+        <div class="mini phone"><div class="body"></div><div class="screen"><img class="on" src="img/s01.jpg" alt=""></div><div class="island"></div></div>
+      </article>
+      <article class="step" data-i="1">
+        <div class="num">02</div>
+        <span class="eyebrow">Invite a friend</span>
+        <h2>One link.<br>No strangers.</h2>
+        <p class="lead">Share an invite over WhatsApp or iMessage, or show a QR code. No friend lists and no public lobbies: you only play with people you invite.</p>
+        <div class="chips"><span>Invite link</span><span>QR code</span><span>Sign in with Apple</span></div>
+        <div class="notif"><div class="av"><img src="avatars/thumb2.png" alt=""><b></b></div><div class="tx"><div class="top">SAYTHESAME<span>2m ago</span></div><strong>Cora joined your match</strong><span class="m">Round 1 is in. Both words are revealed.</span></div></div>
+        <div class="mini phone"><div class="body"></div><div class="screen"><img class="on" src="img/s02.jpg" alt=""></div><div class="island"></div></div>
+      </article>
+      <article class="step" data-i="2">
+        <div class="num">03</div>
+        <span class="eyebrow">Find the link</span>
+        <h2>Meet in the middle,<br>round by round.</h2>
+        <p class="lead">HOLIDAYS and HEAT? Maybe SEA. Maybe BEACH. Each round you both pick a word that bridges the last two, and you get closer every time.</p>
+        <div class="notif"><div class="av"><img src="avatars/thumb2.png" alt=""><b></b></div><div class="tx"><div class="top">SAYTHESAME<span>1h ago</span></div><strong>Cora answered round 3</strong><span class="m">Your turn. What links SEA and BEACH?</span></div></div>
+        <div class="mini phone"><div class="body"></div><div class="screen"><img class="on" src="img/s03.jpg" alt=""></div><div class="island"></div></div>
+      </article>
+      <article class="step" data-i="3">
+        <div class="num">04</div>
+        <span class="eyebrow">Match!</span>
+        <h2>Same word.<br>Same wavelength.</h2>
+        <p class="lead">The moment you both say SUMMER, the match is won together. Confetti, then share the whole path of words to your story, or play again.</p>
+        <div class="notif"><div class="av"><img src="avatars/thumb2.png" alt=""><b></b></div><div class="tx"><div class="top">SAYTHESAME<span>now</span></div><strong>Match in round 3! 🎉</strong><span class="m">You and Cora both said SUMMER.</span></div></div>
+        <div class="mini phone"><div class="body"></div><div class="screen"><img class="on" src="img/s04.jpg" alt=""></div><div class="island"></div></div>
+      </article>
+      <article class="step" data-i="4">
+        <div class="num">05</div>
+        <span class="eyebrow">Your stats</span>
+        <h2>How in sync<br>are you?</h2>
+        <p class="lead">Track the average rounds it takes you to match, matches played and your best streak. Then find out who you think most alike with.</p>
+        <div class="chips"><span>Avg. rounds to sync</span><span>Matches played</span><span>Best streak</span></div>
+        <div class="notif"><div class="av"><img src="avatars/thumb1.png" alt=""><b></b></div><div class="tx"><div class="top">SAYTHESAME<span>now</span></div><strong>New best: matched in 3 rounds</strong><span class="m">Up for a rematch?</span></div></div>
+        <div class="mini phone"><div class="body"></div><div class="screen"><img class="on" src="img/s05.jpg" alt=""></div><div class="island"></div></div>
+      </article>
+    </div>
+    <div class="sticky">
+      <div class="notif out" id="stickyNotif" aria-hidden="true"></div>
+      <div class="phone" id="storyPhone">
+        <span class="btn b1"></span><span class="btn b2"></span><span class="btn b3"></span><span class="btn b4"></span>
+        <div class="body"></div>
+        <div class="screen">
+          <img class="on" src="img/s01.jpg" alt="Starting a match: say your first word" data-i="0">
+          <img src="img/s02.jpg" alt="Waiting for a friend to join" data-i="1">
+          <img src="img/s03.jpg" alt="Round 3 with the history of previous rounds" data-i="2">
+          <img src="img/s04.jpg" alt="Match in round 3 with confetti" data-i="3">
+          <img src="img/s05.jpg" alt="Profile with stats" data-i="4">
+        </div>
+        <div class="island"></div><div class="gloss"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRY A ROUND -->
+<section class="demo" id="play" data-tone="ink">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">Try it here</span>
+      <h2 class="rv">Play a round<br>with Cora.</h2>
+      <p class="lead rv">Type a word or pick an idea. Cora answers on the other side, then both words are revealed at once. Can you match?</p>
+      <ol class="rules rv">
+        <li><b>1</b><span>Round 1: say any word. Nobody sees it until you both answer.</span></li>
+        <li><b>2</b><span>Next rounds: find the word that links the last two.</span></li>
+        <li><b>3</b><span>Say the same word and you both win.</span></li>
+      </ol>
+      <p class="disclaimer rv">A quick demo with a computer player. In the app, you play with your friends, and each of you answers whenever you like.</p>
+    </div>
+    <div class="game rv" id="game">
+      <canvas id="confetti"></canvas>
+      <div class="g-head">
+        <div class="g-title" id="gTitle">Round 1</div>
+        <div class="g-players">
+          <div class="pl turn" id="plMe"><span class="st on" id="stMe">Your turn</span><div class="ring"><img src="avatars/thumb1.png" alt=""></div><span class="nm">You</span></div>
+          <div class="pl" id="plYou"><span class="st" id="stYou"></span><div class="ring"><img src="avatars/thumb2.png" alt=""></div><span class="nm">Cora</span></div>
+        </div>
+      </div>
+      <div class="g-body">
+        <div class="g-cur" id="gCur"><small id="gCurLbl">CURRENT ROUND</small>
+          <div class="ln"><span class="a" id="curA">?</span><span class="n" id="curN">1</span><span class="b" id="curB">-</span></div>
+        </div>
+        <p class="g-prompt" id="gPrompt">Say your first word, <b>any word!</b></p>
+        <form class="g-form" id="gForm" autocomplete="off">
+          <input id="gInput" maxlength="16" placeholder="Type a word" aria-label="Your word" enterkeyhint="send">
+          <button id="gSend" type="submit">Submit</button>
+        </form>
+        <div class="g-ideas" id="gIdeas" aria-label="Ideas"></div>
+        <div class="g-hist" id="gHist"></div>
+        <button class="g-again" id="gAgain" type="button">↻ Play again</button>
+      </div>
+      <p class="sr" aria-live="polite" id="gLive"></p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" data-tone="paper">
+  <div class="wrap">
+    <header class="rv">
+      <span class="eyebrow">Made for two</span>
+      <h2>Multiplayer,<br>at your own pace.</h2>
+      <p class="lead">No timers and no need to be online at the same time. Send your word, get on with your day, and come back when it's your turn.</p>
+    </header>
+    <div class="grid">
+      <div class="tile wide">
+        <span class="eyebrow">Asynchronous</span>
+        <h3>A match can last a coffee break or a whole day</h3>
+        <p>You get a notification when your friend replies. That's it.</p>
+        <ul class="tl">
+          <li><time>09:12</time><img src="avatars/thumb1.png" alt=""><span>You said <b>SEA</b></span><em>Sent</em></li>
+          <li><time>13:40</time><img src="avatars/thumb2.png" alt=""><span>Cora said <b>BEACH</b></span><em>Your turn</em></li>
+          <li class="m"><time>21:05</time><img src="img/icon.png" alt=""><span>Both said <b>SUMMER</b></span><em>Match!</em></li>
+        </ul>
+      </div>
+      <div class="tile coral">
+        <span class="eyebrow">Invite</span>
+        <h3>Just a link</h3>
+        <p>Send it anywhere or scan a QR code. No contacts, no setup.</p>
+        <div class="linkpill"><span>Join my SayTheSame match</span><b>Share</b></div>
+        <div class="share"><i>WhatsApp</i><i>iMessage</i><i>QR code</i></div>
+      </div>
+      <div class="tile dark">
+        <span class="eyebrow">Many matches</span>
+        <h3>Play with everyone at once</h3>
+        <div class="matches" id="matches">
+          <div><img src="avatars/thumb2.png" alt=""><span>Cora · round 3</span><em>Their turn</em></div>
+          <div><img src="avatars/thumb12.png" alt=""><span>Leo · round 5</span><em class="yt">Your turn</em></div>
+          <div><img src="avatars/thumb1.png" alt=""><span>Sam · round 1</span><em>Their turn</em></div>
+        </div>
+      </div>
+      <div class="tile">
+        <span class="eyebrow">Private by design</span>
+        <h3>Only people you invite</h3>
+        <p>No public lobbies, no chat with strangers. Sign in with Apple and delete your account from the app any time.</p>
+      </div>
+      <div class="tile cyan">
+        <span class="eyebrow">Share the path</span>
+        <h3>Post your match</h3>
+        <p>Turn every word you two said on the way to the match into an image for your Instagram story.</p>
+      </div>
+      <div class="tile wide">
+        <span class="eyebrow">Distraction-free</span>
+        <h3>Just words, nothing else</h3>
+        <p>A clean, friendly interface with big type and gentle tips for your first matches. Free to play, on iPhone and iPad.</p>
+      </div>
+      <div class="tile dark">
+        <span class="eyebrow">Free</span>
+        <h3>Free to play</h3>
+        <div class="big">0 €</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" data-tone="cyan">
+  <div class="blobs" aria-hidden="true">
+    <i class="t" style="--s:260px;left:-80px;top:10%"></i>
+    <i class="c" style="--s:200px;right:-40px;bottom:6%;animation-delay:-5s"></i>
+  </div>
+  <div class="wrap">
+    <img class="icon rv" src="img/icon.png" alt="SayTheSame app icon">
+    <h2 class="rv">Who thinks<br>most like you?</h2>
+    <p class="lead rv" style="margin-inline:auto">Download SayTheSame, send one link and find out.</p>
+    <a class="badge rv" href="https://apps.apple.com/app/id6760703530" aria-label="Download on the App Store"><img src="img/appstore-badge.svg" alt="Download on the App Store"></a>
+  </div>
+</section>
+<footer data-tone="cyan">
+  <a href="support.html">Support</a>·<a href="privacy-policy.html">Privacy</a>
+  <p style="margin-top:14px;font-size:12px;opacity:.8">© 2026 SayTheSame · App Store is a service mark of Apple Inc.</p>
+</footer>
+
+<script>
+(()=>{
+const $=(s,c=document)=>[...c.querySelectorAll(s)];
+const $1=s=>document.querySelector(s);
+const body=document.body, nav=$1('#nav'), bar=$1('#bar');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$('.rv,.tile').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('tile')?(i%3)*80:0)+'ms';io.observe(el)});
+
+// hero: the two players' words converge until they match
+const sayMe=$1('#sayMe'), sayYou=$1('#sayYou'), pop=$1('#matchPop');
+const seq=[['Holidays','Heat'],['Sea','Beach'],['Summer','Summer'],['Coffee','Music'],['Morning','Radio'],['Alarm','Wake up'],['Wake up','Wake up']];
+let si=0;
+function setWord(el,w){const s=el.querySelector('.w');s.classList.add('swap');setTimeout(()=>{s.textContent=w;s.classList.remove('swap')},250)}
+async function heroLoop(){
+  while(true){
+    await wait(2200);
+    si=(si+1)%seq.length; const [a,b]=seq[si];
+    pop.classList.remove('on'); sayMe.classList.remove('match'); sayYou.classList.remove('match');
+    setWord(sayMe,a); await wait(500); setWord(sayYou,b);
+    if(a===b){await wait(400);sayMe.classList.add('match');sayYou.classList.add('match');pop.classList.add('on');await wait(1600)}
+  }
+}
+if(!reduce)heroLoop();
+
+// story: active step swaps the screen and the push notification
+const imgs=$('#storyPhone .screen img'), steps=$('.step'), sn=$1('#stickyNotif'), sp=$1('#storyPhone');
+let cur=-1;
+function showStep(i){
+  if(i===cur)return; cur=i;
+  imgs.forEach(im=>im.classList.toggle('on',+im.dataset.i===i));
+  const src=steps[i].querySelector('.notif');
+  sn.classList.add('out');
+  setTimeout(()=>{sn.innerHTML=src?src.innerHTML:'';sn.style.visibility=src?'visible':'hidden';sn.classList.remove('out')},sn.innerHTML?260:0);
+}
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){steps.forEach(s=>s.classList.toggle('active',s===e.target));showStep(+e.target.dataset.i)}
+}),{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>so.observe(s));
+function placeNotif(){sn.parentElement.style.setProperty('--ph',sp.offsetHeight+'px')}
+
+// many matches: turns flip back and forth
+const ems=$('#matches em');
+if(!reduce)setInterval(()=>{const e=ems[Math.floor(Math.random()*ems.length)];const yt=e.classList.toggle('yt');e.textContent=yt?'Your turn':'Their turn'},2200);
+
+// background tone follows the section under the viewport middle
+const tones=$('[data-tone]').filter(el=>el!==body);
+function tone(){
+  const mid=innerHeight*.5; let t='cyan';
+  for(const el of tones){const r=el.getBoundingClientRect(); if(r.top<=mid&&r.bottom>mid){t=el.dataset.tone;break}}
+  if(body.dataset.tone!==t)body.dataset.tone=t;
+}
+
+// scroll effects
+const hf=$1('#heroPhone'), hb=$1('#heroBack');
+let tick=false;
+function onScroll(){
+  const y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?y/max:0)+')';
+  nav.classList.toggle('solid',y>40);
+  if(y<innerHeight*1.2){hf.style.setProperty('--py',(-y*.14)+'px');hb.style.setProperty('--pyb',(y*.06)+'px')}
+  tone(); tick=false;
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',()=>{placeNotif();onScroll()});
+placeNotif(); onScroll();
+
+// logo and "Get the app" scroll to the very top (anchor links are unreliable in iOS Safari with a fixed nav)
+$('a[href="#top"],a[href="#get"]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  scrollTo({top:0,left:0,behavior:'smooth'});
+  history.replaceState(null,'',location.pathname+location.search);
+}));
+
+/* ---------- Demo: a round against a computer "Cora" ---------- */
+const REL={
+  HOLIDAYS:['SUMMER','BEACH','TRAVEL','SUN','PLANE','CHRISTMAS','HOTEL'],
+  HEAT:['SUMMER','SUN','FIRE','DESERT','BEACH','SWEAT','OVEN'],
+  SUMMER:['SUN','BEACH','HOLIDAYS','HEAT','SEA','ICE CREAM','JULY'],
+  BEACH:['SEA','SAND','SUN','SUMMER','WAVES','SURF','TOWEL'],
+  SEA:['BEACH','WAVES','FISH','BLUE','BOAT','SALT','SURF'],
+  SUN:['SUMMER','BEACH','LIGHT','HEAT','SKY','STAR','YELLOW'],
+  SAND:['BEACH','DESERT','CASTLE','SUMMER','WAVES'],
+  WAVES:['SEA','SURF','BEACH','OCEAN','WATER'],
+  SURF:['WAVES','SEA','BEACH','BOARD','SUMMER'],
+  TRAVEL:['PLANE','HOLIDAYS','SUITCASE','MAP','HOTEL','TRAIN'],
+  PLANE:['TRAVEL','SKY','AIRPORT','HOLIDAYS','PILOT','CLOUD'],
+  SKY:['BLUE','CLOUD','SUN','PLANE','STAR','BIRD'],
+  BLUE:['SKY','SEA','OCEAN','COLOR','WATER'],
+  WATER:['SEA','RAIN','OCEAN','BLUE','FISH','ICE'],
+  FIRE:['HEAT','RED','SMOKE','CAMPFIRE','HOT','CANDLE'],
+  DESERT:['SAND','HEAT','CAMEL','SUN','CACTUS'],
+  FISH:['SEA','WATER','BOAT','OCEAN','SUSHI'],
+  OCEAN:['SEA','WAVES','BLUE','WATER','FISH'],
+  CHRISTMAS:['WINTER','SNOW','TREE','GIFT','HOLIDAYS','DECEMBER'],
+  WINTER:['SNOW','COLD','CHRISTMAS','ICE','DECEMBER'],
+  SNOW:['WINTER','COLD','ICE','WHITE','MOUNTAIN','CHRISTMAS'],
+  COLD:['WINTER','ICE','SNOW','ICE CREAM'],
+  ICE:['COLD','SNOW','WINTER','WATER','ICE CREAM'],
+  'ICE CREAM':['SUMMER','COLD','ICE','DESSERT','CHOCOLATE'],
+  COFFEE:['MORNING','CUP','BREAKFAST','CAFE','TEA','BLACK'],
+  MORNING:['COFFEE','BREAKFAST','SUN','ALARM','WAKE UP'],
+  MUSIC:['SONG','DANCE','RADIO','GUITAR','CONCERT','PIANO'],
+  DANCE:['MUSIC','PARTY','SONG','DISCO'],
+  PARTY:['DANCE','MUSIC','BIRTHDAY','CAKE','FRIENDS'],
+  CAT:['DOG','PET','MILK','MOUSE'],
+  DOG:['CAT','PET','BONE','PARK'],
+  PIZZA:['CHEESE','ITALY','FOOD','PASTA'],
+  FOOD:['PIZZA','RESTAURANT','DINNER','BREAKFAST'],
+  LOVE:['HEART','RED','FRIENDS','KISS']
+};
+const STARTERS=['HEAT','SEA','COFFEE','MUSIC','SNOW','TRAVEL','PIZZA','CAT','PARTY','SUN'];
+const FALLBACK=['LOVE','HOME','MUSIC','FRIENDS','TIME','WATER','SUN'];
+const rel=w=>{const s=new Set(REL[w]||[]);for(const k in REL)if(REL[k].includes(w))s.add(k);return s};
+function candidates(a,b){
+  const ra=rel(a), rb=rel(b), score=new Map();
+  for(const [set,wt] of [[ra,1],[rb,1]])for(const w of set)if(w!==a&&w!==b)score.set(w,(score.get(w)||0)+wt);
+  // both being "about" the same thing counts double
+  for(const [w,s] of score)if(ra.has(w)&&rb.has(w))score.set(w,s+1.5);
+  const list=[...score.entries()].sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
+  return list.length?list:FALLBACK.filter(w=>w!==a&&w!==b);
+}
+const norm=s=>s.toUpperCase().replace(/[^A-ZÀ-Ý' -]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
+
+const G={game:$1('#game'),title:$1('#gTitle'),stMe:$1('#stMe'),stYou:$1('#stYou'),plMe:$1('#plMe'),plYou:$1('#plYou'),
+  cur:$1('#gCur'),curLbl:$1('#gCurLbl'),a:$1('#curA'),b:$1('#curB'),n:$1('#curN'),prompt:$1('#gPrompt'),form:$1('#gForm'),
+  input:$1('#gInput'),send:$1('#gSend'),ideas:$1('#gIdeas'),hist:$1('#gHist'),again:$1('#gAgain'),live:$1('#gLive')};
+let round=1, last=null, busy=false;
+
+function status(el,html,on=true){el.innerHTML=html;el.classList.toggle('on',on)}
+function ideasFor(){
+  if(round===1)return ['HOLIDAYS','COFFEE','MUSIC','SNOW'];
+  const c=candidates(last[0],last[1]).slice(0,6);
+  return c.sort(()=>Math.random()-.5).slice(0,4);
+}
+function renderRound(){
+  G.title.textContent='Round '+round;
+  G.n.textContent=round; G.a.textContent='?'; G.b.textContent='-';
+  G.cur.classList.remove('big'); G.curLbl.textContent='CURRENT ROUND';
+  G.prompt.innerHTML=round===1?'Say your first word, <b>any word!</b>':'What links <b>'+last[0]+'</b> and <b>'+last[1]+'</b>?';
+  G.ideas.innerHTML='';
+  ideasFor().forEach(w=>{const b=document.createElement('button');b.type='button';b.textContent=w;b.onclick=()=>{G.input.value=w;submit()};G.ideas.appendChild(b)});
+  G.plMe.classList.add('turn'); G.plYou.classList.remove('turn');
+  status(G.stMe,'Your turn'); status(G.stYou,'',false);
+  G.input.disabled=false; G.send.disabled=false; $('button',G.ideas).forEach(b=>b.disabled=false);
+}
+function corasWord(mine){
+  if(round===1){const s=STARTERS.filter(w=>w!==mine);return s[Math.floor(Math.random()*s.length)]}
+  const c=candidates(last[0],last[1]);
+  const p=[0,0,.3,.55,.8,1][Math.min(round,5)];
+  if(c.slice(0,7).includes(mine)&&Math.random()<p)return mine;
+  const pick=c.find(w=>w!==mine)||FALLBACK.find(w=>w!==mine);
+  // sometimes take the second idea, so rounds feel less predictable
+  const alt=c.filter(w=>w!==mine)[1];
+  return alt&&Math.random()<.3?alt:pick;
+}
+async function submit(){
+  if(busy)return;
+  const mine=norm(G.input.value);
+  if(!mine){G.input.focus();return}
+  if(last&&(mine===last[0]||mine===last[1])){G.prompt.innerHTML='Try a new word, not <b>'+mine+'</b> again.';return}
+  busy=true;
+  G.input.value=''; G.input.disabled=true; G.send.disabled=true; $('button',G.ideas).forEach(b=>b.disabled=true);
+  G.a.textContent=mine;
+  G.plMe.classList.remove('turn'); G.plYou.classList.add('turn');
+  status(G.stMe,'Sent ✓'); status(G.stYou,'Thinking<span class="dots"><i></i><i></i><i></i></span>');
+  G.prompt.innerHTML='Word sent. Waiting for <b>Cora</b>…';
+  G.live.textContent='You said '+mine+'. Waiting for Cora.';
+  await wait(reduce?300:1300+Math.random()*1100);
+  const hers=corasWord(mine);
+  status(G.stYou,'Answered ✓');
+  await wait(reduce?0:450);
+  G.b.textContent=hers;
+  G.plYou.classList.remove('turn');
+  G.live.textContent='Cora said '+hers+'.'; G.prompt.innerHTML='Cora said <b>'+hers+'</b>.';
+  const row=document.createElement('div');row.className='g-row';
+  row.innerHTML='<span class="a"></span><span class="n">'+round+'</span><span class="b"></span>';
+  row.querySelector('.a').textContent=mine;row.querySelector('.b').textContent=hers;
+  if(mine===hers){win(mine);busy=false;return}
+  await wait(reduce?0:900);
+  G.hist.prepend(row);
+  last=[mine,hers]; round++; busy=false;
+  renderRound();
+}
+function win(w){
+  G.game.classList.add('won');
+  G.title.textContent='Match in round '+round+'!';
+  G.cur.classList.add('big'); G.curLbl.textContent='YOU BOTH SAID';
+  G.prompt.innerHTML=round<=3?'Same wavelength. That was fast!':'Got there. <b>'+round+' rounds</b> to sync.';
+  status(G.stMe,'Match!'); status(G.stYou,'Match!');
+  G.live.textContent='Match! You both said '+w+' in round '+round+'.';
+  confetti();
+}
+function reset(){
+  G.game.classList.remove('won'); G.hist.innerHTML=''; round=1; last=null; busy=false; renderRound();
+}
+G.form.addEventListener('submit',e=>{e.preventDefault();submit()});
+G.again.addEventListener('click',reset);
+renderRound();
+
+// confetti in the app's colours
+const cv=$1('#confetti'), cx=cv.getContext('2d');
+function confetti(){
+  if(reduce)return;
+  const r=cv.getBoundingClientRect(), d=devicePixelRatio||1;
+  cv.width=r.width*d; cv.height=r.height*d; cx.setTransform(d,0,0,d,0,0);
+  const cols=['#00C2D1','#FF8C1A','#FF6E66','#8B5CB8','#FFD23F','#5EC4C4'];
+  const ps=Array.from({length:140},()=>({x:r.width/2+(Math.random()-.5)*80,y:r.height*.32,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,
+    w:4+Math.random()*5,h:6+Math.random()*8,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[Math.floor(Math.random()*cols.length)]}));
+  let t=0;
+  (function f(){
+    cx.clearRect(0,0,r.width,r.height);
+    for(const p of ps){p.vy+=.22;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,1-t/170);cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+    if(++t<170)requestAnimationFrame(f);else cx.clearRect(0,0,r.width,r.height);
+  })();
+}
+})();
+</script>
 </body>
 </html>
